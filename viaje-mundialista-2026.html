@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Viaje Mundialista 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f0;--surface:#fff;--surface2:#fafaf8;
+  --border:#dddbd5;--divider:#ebebE8;
+  --text:#1a1916;--muted:#6b6860;--faint:#b0ada6;
+  --red:#b8001f;--red-bg:#fdf0f2;
+  --gold:#c9970c;--gold-bg:#fdf8ec;
+  --green:#1a6e3c;--green-bg:#edf6f1;
+  --blue:#003087;--blue-bg:#eef2fb;
+  --r:10px;--rlg:16px;
+  --sh:0 1px 4px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+  --shlg:0 4px 24px rgba(0,0,0,.10);
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg) !important;color:var(--text);font-size:15px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+
+/* SETUP BANNER */
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(245,244,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.tb-in{max-width:100%;margin:0 auto;padding:9px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tb-in::-webkit-scrollbar{display:none}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.06em;line-height:1;white-space:nowrap;margin-right:4px}
+.brand span{color:var(--red)}
+.nbtn{border:1px solid var(--border);background:var(--surface);padding:7px 14px;border-radius:99px;cursor:pointer;font-size:.84rem;font-weight:600;transition:all .15s;white-space:nowrap}
+.nbtn:hover{border-color:var(--red);color:var(--red)}
+.nbtn.on{background:var(--red);color:#fff;border-color:var(--red)}
+.btn{border:1px solid var(--border);background:var(--surface);padding:7px 15px;border-radius:99px;cursor:pointer;font-size:.84rem;font-weight:600;transition:all .15s;white-space:nowrap}
+.btn:hover{box-shadow:var(--sh)}
+.btn-r{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-r:hover{background:#96001a}
+.btn-g{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn-g:hover{background:#a37c09}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--muted);opacity:0;transition:opacity .4s}
+.pill.show{opacity:1}
+.dot-sv{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.dot-fb{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:background .4s;flex:0 0 auto}
+.dot-fb.ok{background:var(--green)}.dot-fb.err{background:var(--red)}
+
+/* HERO */
+.hero{padding:34px 20px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;max-width:100%;border-bottom:1px solid var(--divider);margin-bottom:0;background:var(--bg)}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:.05em;line-height:1}
+.hero h1 em{font-style:normal;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{padding:5px 13px;border-radius:99px;font-size:.8rem;font-weight:700;border:1px solid;letter-spacing:.04em}
+.cr{background:var(--red-bg);border-color:rgba(184,0,31,.25);color:var(--red)}
+.cg{background:var(--gold-bg);border-color:rgba(201,151,12,.3);color:var(--gold)}
+.cv{background:var(--green-bg);border-color:rgba(26,110,60,.25);color:var(--green)}
+.cb{background:var(--blue-bg);border-color:rgba(0,48,135,.25);color:var(--blue)}
+.trophy{font-size:4rem;line-height:1;filter:drop-shadow(0 3px 10px rgba(0,0,0,.12))}
+
+/* SECTIONS */
+.sec{padding:20px 20px 40px}
+.sec-hd{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.sec-hd h2{font-family:'Bebas Neue',sans-serif;font-size:1.65rem;letter-spacing:.05em}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--red-bg);color:var(--red);border:1px solid rgba(184,0,31,.2)}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.field{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:7px 14px;font-size:.86rem}
+.field input,.field select{border:none;outline:none;background:transparent;min-width:120px;font-size:.86rem}
+
+/* FAV BAR */
+.fav-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:var(--sh)}
+.fav-tags{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+.fav-lbl{font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.fav-tags{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.ftag{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:99px;background:var(--gold-bg);border:1px solid rgba(201,151,12,.35);color:var(--gold);font-size:.8rem;font-weight:700}
+.ftag .rm{cursor:pointer;opacity:.55;margin-left:2px;font-size:.88rem}
+.ftag .rm:hover{opacity:1;color:var(--red)}
+.fav-inp{border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:5px 13px;outline:none;font-size:.85rem;min-width:160px}
+.fav-inp:focus{border-color:var(--gold)}
+
+/* MAIN TABLE */
+.view{overflow-x:auto;border-radius:var(--rlg);border:1px solid var(--border);background:var(--surface);box-shadow:var(--sh);-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;min-width:max-content;width:100%}
+thead th{position:sticky;top:0;z-index:10;background:var(--surface2)}
+th,td{border-right:1px solid var(--divider);border-bottom:1px solid var(--divider);vertical-align:top}
+th:last-child,td:last-child{border-right:none}
+
+/* sticky row label */
+.rlc{position:sticky;left:0;z-index:5;background:var(--surface2);min-width:148px;max-width:148px;width:148px}
+thead th.rlc{z-index:15}
+.rlc-in{padding:9px 13px;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* day header */
+.dth{padding:0;min-width:195px;width:195px;max-width:195px;cursor:default}
+.dth.match-col{background:var(--gold-bg)}
+.dth-in{padding:11px 13px}
+.d-date{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.d-day{font-size:.73rem;color:var(--muted);font-weight:500}
+.d-city{font-size:.75rem;color:var(--faint);margin-top:3px;line-height:1.3}
+.bm{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:99px;margin-top:4px}
+.bm-match{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(201,151,12,.3)}
+.bm-tv{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(0,48,135,.2)}
+
+/* data cells */
+td.dc{padding:5px 7px;min-width:195px;width:195px;max-width:195px;background:var(--surface)}
+td.dc.alt{background:var(--surface2)}
+td.dc.nw{background:color-mix(in srgb,var(--red-bg) 35%,var(--surface))}
+td.dc.nw.alt{background:color-mix(in srgb,var(--red-bg) 50%,var(--surface2))}
+
+/* editable */
+.editable{outline:none;border:1px dashed transparent;border-radius:6px;min-height:26px;padding:3px 6px;font-size:.84rem;line-height:1.45;transition:border-color .14s,background .14s;display:block;width:100%;word-break:break-word;-webkit-user-select:text;user-select:text}
+.editable:hover{border-color:var(--border)}
+.editable:focus{border-color:var(--red);background:var(--red-bg)}
+.editable.mt:not(:focus)::before{content:'—';color:var(--faint);pointer-events:none}
+
+/* TV row */
+td.tvc{background:#f0f4fc;padding:5px 7px;min-width:195px;width:195px;max-width:195px}
+td.tvc.hf{background:var(--gold-bg)}
+.rlc.tv-lbl{background:#e8edf8}
+.tv-blk{font-size:.78rem;line-height:1.4;margin-bottom:4px;padding:4px 7px;border-radius:6px;border:1px solid var(--divider);background:#fff}
+.tv-blk.fv{border-color:rgba(201,151,12,.4);background:var(--gold-bg)}
+.tv-teams{font-weight:700}
+.tv-teams.fvt{color:var(--gold)}
+.tv-meta{color:var(--muted);font-size:.74rem;margin-top:2px}
+.tv-none{color:var(--faint);font-size:.78rem;padding:3px 7px}
+
+/* CHECKLIST */
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:7px}
+.ci{display:flex;align-items:center;gap:9px;padding:9px 13px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:background .14s}
+.ci:hover{background:var(--surface2)}
+.ci input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:pointer;flex:0 0 auto}
+.ci label{font-size:.88rem;cursor:pointer;flex:1}
+.ci.done label{text-decoration:line-through;color:var(--faint)}
+
+/* TV PANEL */
+.tv-day-block{margin-bottom:22px}
+.tv-day-lbl{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding-bottom:8px;border-bottom:1px solid var(--divider);margin-bottom:11px}
+.tv-day-lbl.past{color:var(--faint)}
+.tv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:9px}
+.tv-card{background:var(--surface);border:2px solid rgba(201,151,12,.3);border-radius:var(--r);padding:13px;box-shadow:var(--sh)}
+.tv-card-stage{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.tv-card-teams{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.tv-card-info{font-size:.82rem;color:var(--muted);line-height:1.7}
+.tv-card-info strong{color:var(--text)}
+
+/* COSTS OVERLAY */
+.ov{position:fixed;inset:0;background:rgba(20,18,15,.55);z-index:100;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.ov.open{display:flex}
+.cp{background:var(--surface);border-radius:var(--rlg);padding:26px;max-width:1020px;width:95%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:var(--shlg)}
+.cp h2{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.05em;margin-bottom:18px}
+.cx{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--border);color:var(--muted);width:33px;height:33px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+.cx:hover{border-color:var(--red);color:var(--red)}
+.lk-wrap{text-align:center;padding:38px 20px}
+.lk-ic{font-size:2.8rem;margin-bottom:10px}
+.lk-wrap h3{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;margin-bottom:8px}
+.lk-wrap p{color:var(--muted);margin-bottom:18px;font-size:.9rem}
+.pin-inp{border:2px solid var(--border);border-radius:var(--r);padding:11px 18px;font-size:1.5rem;letter-spacing:.3em;text-align:center;width:175px;outline:none;font-family:'Bebas Neue',sans-serif}
+.pin-inp:focus{border-color:var(--red)}
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px;margin-bottom:18px}
+.sb{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:13px;text-align:center}
+.sb .am{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;line-height:1}
+.sb .lb{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.pb{height:7px;background:var(--divider);border-radius:99px;overflow:hidden;margin-bottom:5px}
+.pf{height:100%;background:linear-gradient(90deg,var(--green),#2ecc71);border-radius:99px;transition:width .5s}
+.ct{width:100%;border-collapse:collapse;font-size:.87rem;margin-top:14px}
+.ct th{background:var(--surface2);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;padding:8px 10px;border-bottom:2px solid var(--border);text-align:left;white-space:nowrap}
+.ct td{padding:8px 10px;border-bottom:1px solid var(--divider);vertical-align:middle}
+.ct tr:hover td{background:var(--surface2)}
+.ct .gr td{font-weight:700;border-top:2px solid var(--border);background:var(--gold-bg);color:var(--gold)}
+.tb{font-size:.66rem;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+.tbu{background:var(--blue-bg);color:var(--blue)}.tbh{background:#f3eeff;color:#6b21a8}
+.tba{background:var(--green-bg);color:var(--green)}.tbac{background:var(--gold-bg);color:var(--gold)}
+.tbo{background:var(--surface2);color:var(--muted)}
+.cn{border:none;border-bottom:1px dashed var(--faint);background:transparent;width:82px;text-align:right;padding:2px 3px;outline:none;font-weight:600;font-size:.87rem}
+.cn:focus{border-color:var(--red);color:var(--red)}
+.ss{border:1px solid var(--border);background:transparent;border-radius:5px;padding:2px 5px;font-size:.8rem;cursor:pointer;outline:none}
+.ni{border:none;border-bottom:1px dashed var(--faint);background:transparent;width:155px;padding:2px 3px;outline:none;font-size:.83rem}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--faint);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* ══ PRINT ══ */
+@media print{
+  .topbar,.toolbar,.fav-bar,.ov,.mob-view{display:none!important}
+  .desk-view{display:block!important}
+  .view{overflow:visible;box-shadow:none;border:none}
+}
+
+/* ══ MOBILE CARDS — vista alternativa para <768px ══ */
+.mob-view{display:none}
+.desk-view{display:block}
+
+/* Mobile day card */
+.m-cards{display:flex;flex-direction:column;gap:12px}
+.m-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--sh)}
+.m-card.m-match{border-left:4px solid var(--gold)}
+.m-card.m-travel{border-left:4px solid var(--blue)}
+.m-card-head{padding:12px 14px 10px;background:var(--surface2);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--divider)}
+.m-date-block{}
+.m-date-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1;color:var(--text)}
+.m-date-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.m-city{font-size:.82rem;color:var(--muted);margin-top:2px}
+.m-badges{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:0 0 auto}
+.m-body{padding:10px 14px 14px}
+.m-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--divider)}
+.m-row:last-child{border-bottom:none}
+.m-row-ico{font-size:1rem;flex:0 0 22px;margin-top:2px}
+.m-row-content{flex:1;min-width:0}
+.m-row-lbl{font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.m-row-val{font-size:.88rem;line-height:1.4;word-break:break-word}
+.m-tv-block{background:var(--gold-bg);border:1px solid rgba(201,151,12,.3);border-radius:8px;padding:8px 10px;margin-top:4px}
+.m-tv-teams{font-weight:700;font-size:.9rem;color:var(--gold)}
+.m-tv-meta{font-size:.78rem;color:var(--muted);margin-top:2px;line-height:1.5}
+.m-no-tv{font-size:.8rem;color:var(--faint);font-style:italic}
+.m-score{font-weight:700;font-size:.85rem;margin-bottom:3px}
+.m-score.live{color:var(--red)}
+.m-score.done{color:var(--green)}
+
+@media(max-width:768px){
+  /* Hide desktop table, show cards */
+  .desk-view{display:none!important}
+  .mob-view{display:block!important}
+
+  /* Hero */
+  .hero{grid-template-columns:1fr;padding:20px 16px 16px}
+  .trophy{display:none}
+  .hero h1{font-size:2.4rem}
+  .chips{gap:5px}
+  .chip{font-size:.72rem;padding:4px 10px}
+
+  /* Topbar */
+  .tb-in{padding:8px 12px;gap:6px}
+  .brand{font-size:1.3rem}
+  .nbtn{padding:6px 10px;font-size:.78rem}
+  .btn{padding:6px 11px;font-size:.78rem}
+
+  /* Setup banner */
+
+  /* Section */
+  .sec{padding:14px 12px 30px}
+  .sec-hd{flex-wrap:wrap;gap:8px}
+  .sec-hd h2{font-size:1.4rem}
+
+  /* Fav bar */
+  .fav-bar{padding:11px 14px;gap:8px}
+  .fav-inp{min-width:120px;font-size:.82rem}
+
+  /* TV panel */
+  .tv-cards{grid-template-columns:1fr!important}
+
+  /* Costs overlay */
+  .cp{padding:18px 14px;border-radius:var(--r)}
+  .sum-grid{grid-template-columns:repeat(2,1fr)}
+  .ni{width:110px}
+  .ct{font-size:.78rem}
+  .ct th,.ct td{padding:6px 6px}
+
+  /* Checklist */
+  .cl-grid{grid-template-columns:1fr}
+
+  /* Toolbar */
+  .toolbar{gap:6px}
+  .field input,.field select{min-width:80px;font-size:.8rem}
+}
+
+@media(max-width:400px){
+  .hero h1{font-size:2rem}
+  .nbtn{padding:5px 8px;font-size:.74rem}
+  .tb-in{gap:4px}
+}
+</style>
+
+</head>
+<body>
+
+<!-- Firebase configurado -->
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="tb-in">
+    <div class="brand">VIAJE <span>MUNDIALISTA</span> 2026</div>
+    <button class="nbtn on" onclick="showSec('calendario',this)">📅 Calendario</button>
+    <button class="nbtn"    onclick="showSec('partidos',this)">📺 TV Mundial</button>
+    <button class="nbtn"    onclick="showSec('checklist',this)">✅ Checklist</button>
+    <button class="btn btn-g" onclick="openCosts()">🔒 Mis Costos</button>
+    <div class="sp"></div>
+    <div class="pill" id="pill"><div class="dot-sv"></div>Guardado</div>
+    <div class="dot-fb" id="dbDot" title="Firebase"></div>
+    <button class="btn" onclick="window.print()">🖨️</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div>
+    <h1>VIAJE <em>MUNDIALISTA</em> 2026</h1>
+    <div class="chips">
+      <span class="chip cr">✈️ 12 Jun – 5 Jul</span>
+      <span class="chip cg">⚽ 3 Partidos en vivo</span>
+      <span class="chip cb">🏙️ Philadelphia · Kansas City · New York</span>
+      <span class="chip cv">👨‍👦 Papá &amp; Hijo</span>
+    </div>
+  </div>
+  <div class="trophy">🏆</div>
+</header>
+
+<main>
+
+<!-- ══ CALENDARIO ══ -->
+<section id="sec-calendario" class="sec">
+  <div class="sec-hd">
+    <h2>📅 Calendario del Viaje</h2>
+    <span class="tag" id="cntDays">24 días</span>
+    <div class="sp"></div>
+    <div class="toolbar" style="margin:0">
+      <label class="field">🔍<input id="srch" type="search" placeholder="Buscar ciudad o día…"/></label>
+      <label class="field">Filtrar
+        <select id="filt">
+          <option value="all">Todo</option>
+          <option value="vuelos">Vuelos</option>
+          <option value="hospedajes">Hospedaje</option>
+          <option value="rentas">Renta Auto</option>
+          <option value="actividades">Actividades</option>
+          <option value="notas">Notas</option>
+          <option value="tv">📺 TV</option>
+        </select>
+      </label>
+      <button class="btn" onclick="expandAll()">↕ Expandir</button>
+    </div>
+  </div>
+
+  <!-- Favoritos -->
+  <div class="fav-bar">
+    <span class="fav-lbl">⭐ Equipos favoritos:</span>
+    <div class="fav-tags" id="ft1"></div>
+    <input class="fav-inp" id="fi1" placeholder="Agregar equipo…" onkeydown="if(event.key==='Enter')addFav('fi1')"/>
+    <button class="btn btn-g" style="padding:5px 13px;font-size:.82rem" onclick="addFav('fi1')">+ Agregar</button>
+  </div>
+
+  <!-- Desktop table -->
+  <div class="desk-view">
+    <div class="view">
+      <table id="tbl">
+        <thead id="tHead"></thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <!-- Mobile cards -->
+  <div class="mob-view">
+    <div class="m-cards" id="mCards"></div>
+  </div>
+</section>
+
+<!-- ══ TV MUNDIAL ══ -->
+<section id="sec-partidos" class="sec" style="display:none">
+  <div class="sec-hd">
+    <h2>📺 TV Mundial — Mis Equipos Favoritos</h2>
+    <span class="tag">ET → hora Ecuador (ET−1h)</span>
+  </div>
+  <div class="fav-bar">
+    <span class="fav-lbl">⭐ Siguiendo:</span>
+    <div class="fav-tags" id="ft2"></div>
+    <input class="fav-inp" id="fi2" placeholder="Agregar equipo…" onkeydown="if(event.key==='Enter')addFav('fi2')"/>
+    <button class="btn btn-g" style="padding:5px 13px;font-size:.82rem" onclick="addFav('fi2')">+ Agregar</button>
+  </div>
+  <div id="tvPanel"></div>
+</section>
+
+<!-- ══ CHECKLIST ══ -->
+<section id="sec-checklist" class="sec" style="display:none">
+  <div class="sec-hd"><h2>✅ Checklist del Viaje</h2></div>
+  <div class="cl-grid" id="clGrid"></div>
+</section>
+
+</main>
+
+<!-- COSTS OVERLAY -->
+<div class="ov" id="costsOv" onclick="if(event.target===this)closeCosts()">
+  <div class="cp">
+    <button class="cx" onclick="closeCosts()">×</button>
+    <div id="lkWrap" class="lk-wrap">
+      <div class="lk-ic">🔐</div>
+      <h3>Acceso Privado — Presupuesto</h3>
+      <p>Solo tú puedes ver y editar los costos del viaje.</p>
+      <input class="pin-inp" id="pinInp" type="password" maxlength="4" placeholder="····"
+        onkeydown="if(event.key==='Enter')chkPin()"
+        oninput="if(this.value.length===4)chkPin()"/>
+      <br/><br/>
+      <button class="btn btn-r" onclick="chkPin()">Entrar</button>
+      <p style="margin-top:9px;font-size:.76rem;color:var(--faint)">PIN por defecto: <strong>7267</strong> — cámbialo en el código (COSTS_PIN)</p>
+    </div>
+    <div id="cwWrap" style="display:none">
+      <h2>💰 Control de Presupuesto — Viaje Mundialista 2026</h2>
+      <div class="sum-grid" id="sumGrid"></div>
+      <div class="pb"><div class="pf" id="pFill"></div></div>
+      <p style="font-size:.76rem;color:var(--faint);margin-bottom:14px">% del total pagado</p>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+        <table class="ct">
+          <thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Proveedor</th><th style="text-align:right">USD</th><th>Estado</th><th>Notas</th></tr></thead>
+          <tbody id="ctBody"></tbody>
+          <tfoot><tr class="gr"><td colspan="4">TOTAL GENERAL</td><td style="text-align:right" id="gTotal"></td><td colspan="2"></td></tr></tfoot>
+        </table>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-r" onclick="saveCosts()">💾 Guardar</button>
+        <button class="btn" onclick="expCosts()">📄 Exportar</button>
+        <button class="btn" onclick="closeCosts()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Firebase loaded via compat CDN in <head> */
+
+/* ══════════════════════════════════════
+   🔧 FIREBASE CONFIG — REEMPLAZA AQUÍ
+   Instrucciones:
+   1. https://console.firebase.google.com → Crear proyecto
+   2. Firestore Database → Crear (modo producción)
+   3. Project Settings → Web App → copiar firebaseConfig
+   4. Reglas de Firestore → pegar: allow read, write: if true;
+   5. Reemplaza los valores de abajo con los de tu proyecto
+══════════════════════════════════════ */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBhrnRxMj9CpQ-PEYm7NNnbVs28SRt4nuU",
+  authDomain:"viaje-mundialista-2026.firebaseapp.com",
+  projectId:"viaje-mundialista-2026",
+  storageBucket:"viaje-mundialista-2026.firebasestorage.app",
+  messagingSenderId:"43109269957",
+  appId:"1:43109269957:web:35620bd028a48cb6aecbac"
+};
+const COSTS_PIN='7267'; // ← cambia tu PIN aquí
+
+/* ══ DATOS DEL VIAJE ══ */
+const DAYS=[
+  {f:"12 Jun",d:"Vie",c:"Quito → Panamá → Washington",
+   vuelos:["Copa CM718 · 15:09 UIO→17:07 PTY · 1h58m · 2 maletas","Copa CM448 · 18:41 PTY→00:33 IAD · 4h52m · 2 maletas"],
+   hospedajes:[],rentas:[],actividades:[],notas:"Tramo 1 UIO–PTY | Tramo 2 PTY–IAD"},
+  {f:"13 Jun",d:"Sáb",c:"Washington Dulles → Philadelphia",
+   vuelos:[],
+   hospedajes:["Hilton Dulles · Noche de llegada · Res: 3379116049","Airbnb Philadelphia · Check-in"],
+   rentas:["Dollar · Pickup 12:00 IAD→BWI · Res: L4564596296"],
+   actividades:["Viaje auto IAD→Philadelphia · Salida 15:00 · ~3h"],
+   notas:"Llegan 00:33 IAD. Noche Hilton. Siguiente día van a Philly."},
+  {f:"14 Jun",d:"Dom",c:"Philadelphia",
+   vuelos:[],hospedajes:[],rentas:[],
+   actividades:["Mañana libre · FREE AM","⚽ PARTIDO FIFA EN VIVO · 7:00 PM · Lincoln Financial Field · Philadelphia"],
+   notas:"¡Partido en vivo! Revisar entrada FIFA"},
+  {f:"15 Jun",d:"Lun",c:"Philadelphia",
+   vuelos:[],hospedajes:["Airbnb Philadelphia"],rentas:[],
+   actividades:["Día libre · FREE · Philadelphia"],notas:""},
+  {f:"16 Jun",d:"Mar",c:"Philadelphia → Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela · Springfield"],rentas:[],
+   actividades:["Viaje auto Philadelphia→Springfield · Salida 8:00 · ~3h","Tarde libre · FREE PM · Springfield"],
+   notas:""},
+  {f:"17 Jun",d:"Mié",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],
+   actividades:["Día libre · FREE · Springfield"],notas:""},
+  {f:"18 Jun",d:"Jue",c:"Springfield",
+   vuelos:[],hospedajes:[],rentas:[],
+   actividades:["Día libre · FREE · Springfield"],notas:""},
+  {f:"19 Jun",d:"Vie",c:"Springfield → Baltimore → Kansas City",
+   vuelos:["Southwest WN3038 · 12:40 BWI→14:30 MCI · 2h25m · Maleta de mano · Res: A4IFQF"],
+   hospedajes:["Airbnb Kansas City · Check-in"],
+   rentas:["Dollar · devolución BWI · Salida 09:00","Hertz · Pickup 15:00 MCI · Malibu · Res: L45947347F3"],
+   actividades:["Viaje auto Springfield→Baltimore · Salida 9:00 · ~2h"],
+   notas:"Vuelo BWI→Kansas City"},
+  {f:"20 Jun",d:"Sáb",c:"Kansas City",
+   vuelos:[],hospedajes:["Airbnb Kansas City"],rentas:[],
+   actividades:["Mañana libre · FREE AM","⚽ PARTIDO FIFA EN VIVO · 7:00 PM · Arrowhead Stadium · Kansas City"],
+   notas:"¡Segundo partido en vivo!"},
+  {f:"21 Jun",d:"Dom",c:"Kansas City",
+   vuelos:[],hospedajes:["Wyndham Garden KC Airport · Res: 72070961395135"],rentas:[],
+   actividades:["Día libre · FREE · Kansas City"],notas:""},
+  {f:"22 Jun",d:"Lun",c:"Kansas City → Baltimore → Springfield",
+   vuelos:["Southwest WN2536 · 05:07 MCI→08:20 BWI · 2h35m · Maleta de mano · Res: A4IFQF"],
+   hospedajes:["Casa cortesía Ramiro Vela · Springfield"],
+   rentas:["Hertz · Devolución 03:07 MCI","Dollar · Pickup BWI→DCA · Res: L4563662182"],
+   actividades:[],notas:"¡Madrugar! Vuelo 5:07 AM"},
+  {f:"23 Jun",d:"Mar",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],
+   actividades:["Día libre · FREE · Springfield"],notas:"Visita con Ramiro"},
+  {f:"24 Jun",d:"Mié",c:"Springfield → DCA → New York",
+   vuelos:["United 4414 · 17:00 DCA→18:29 EWR · 1h29m · Maleta de mano · Res: L73H7M"],
+   hospedajes:["Marriott Fairfield Inn Times Square South · Res: 94735700"],
+   rentas:["Dollar · DCA pickup 16:00"],
+   actividades:["Libre hasta 3 PM · FREE · Springfield","Tren/Uber EWR→Hotel Times Square"],
+   notas:"¡Nueva York! Check-in Marriott cerca Penn Station"},
+  {f:"25 Jun",d:"Jue",c:"New York / Newark",
+   vuelos:[],hospedajes:["Marriott Fairfield Inn Times Square"],rentas:[],
+   actividades:["Mañana libre · FREE AM · New York","⚽ PARTIDO FIFA EN VIVO · 4:00 PM · MetLife Stadium · Newark"],
+   notas:"¡Tercer partido en vivo!"},
+  {f:"26 Jun",d:"Vie",c:"New York City",
+   vuelos:[],hospedajes:["Marriott Fairfield Inn Times Square"],rentas:[],
+   actividades:["Día libre · FREE · New York City"],notas:"Visita con Ramiro"},
+  {f:"27 Jun",d:"Sáb",c:"New York → DCA → Springfield",
+   vuelos:["Delta 5750 · 08:55 JFK→10:26 DCA · 1h31m · Maleta de mano · Res: JOINXC"],
+   hospedajes:["Casa cortesía Ramiro Vela · Springfield"],
+   rentas:["Dollar · DCA pickup 11:00 · Res: L4600184542"],
+   actividades:["FREE · Springfield"],notas:"Regreso zona DC"},
+  {f:"28 Jun",d:"Dom",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],
+   actividades:["FREE · Springfield"],notas:"Pendiente 4to partido (por confirmar)"},
+  {f:"29 Jun",d:"Lun",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],actividades:["FREE · Springfield"],notas:""},
+  {f:"30 Jun",d:"Mar",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],actividades:["FREE · Springfield"],notas:""},
+  {f:"01 Jul",d:"Mié",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],actividades:["FREE · Springfield"],notas:""},
+  {f:"02 Jul",d:"Jue",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],actividades:["FREE · Springfield"],notas:""},
+  {f:"03 Jul",d:"Vie",c:"Springfield",
+   vuelos:[],hospedajes:["Casa cortesía Ramiro Vela"],rentas:[],actividades:["FREE · Springfield"],notas:""},
+  {f:"04 Jul",d:"Sáb",c:"Springfield → Washington Dulles",
+   vuelos:["Copa CM403 · 02:22 IAD→06:13 PTY · 4h51m · 2 maletas (madrugada del 5)"],
+   hospedajes:["Casa cortesía Ramiro Vela · última noche"],
+   rentas:["Viaje auto → Dulles · Salida ~11 PM"],
+   actividades:["FREE · Independence Day USA 🎆","Traslado a IAD para vuelo nocturno"],
+   notas:"¡Último día! Vuelo de regreso madrugada."},
+  {f:"05 Jul",d:"Dom",c:"Panamá → Quito 🏠",
+   vuelos:["Copa CM829 · 10:29 PTY→12:31 UIO · 2h02m · 2 maletas"],
+   hospedajes:[],rentas:[],
+   actividades:["¡Llegada a Quito! 🏆 La aventura mundialista termina."],
+   notas:""},
+];
+
+const ROWS=[
+  {k:'vuelos',      l:'✈️ Vuelo 1',       s:0},
+  {k:'vuelos',      l:'✈️ Vuelo 2',       s:1},
+  {k:'hospedajes',  l:'🏨 Hospedaje 1',   s:0},
+  {k:'hospedajes',  l:'🏨 Hospedaje 2',   s:1},
+  {k:'rentas',      l:'🚗 Renta Auto 1',  s:0},
+  {k:'rentas',      l:'🚗 Renta Auto 2',  s:1},
+  {k:'actividades', l:'🎯 Actividad 1',   s:0},
+  {k:'actividades', l:'🎯 Actividad 2',   s:1},
+  {k:'actividades', l:'🎯 Actividad 3',   s:2},
+  {k:'nueva',       l:'📝 Nota libre',    s:0},
+  {k:'notas',       l:'💬 Notas del día', s:0},
+  {k:'tv',          l:'📺 Ver por TV',    s:0},
+];
+
+/* ══ PARTIDOS MUNDIAL 2026 — CALENDARIO OFICIAL COMPLETO (Jun 12 – Jul 5) ══
+   Fuente: worldcupwiki.com / FIFA oficial. Horario ET.
+   Los resultados se actualizan automáticamente cada 5 min vía football-data.org API. */
+const MATCHES=[
+  // ── VIERNES 12 JUN ──
+  {dt:"2026-06-12",s:"Grupo B",t:"Canadá vs Bosnia-Herzegovina",h:"3:00 PM",tv:"Fox/Telemundo",v:"BMO Field, Toronto",score:null},
+  {dt:"2026-06-12",s:"Grupo D",t:"USA vs Paraguay",             h:"9:00 PM",tv:"Fox/Telemundo",v:"SoFi Stadium, Los Ángeles",score:null},
+  // ── SÁBADO 13 JUN ──
+  {dt:"2026-06-13",s:"Grupo D",t:"Australia vs Turquía",        h:"12:00 AM",tv:"Fox/Telemundo",v:"BC Place, Vancouver",score:null},
+  {dt:"2026-06-13",s:"Grupo B",t:"Qatar vs Suiza",              h:"3:00 PM",tv:"Fox/Telemundo",v:"Levi's Stadium, Santa Clara",score:null},
+  {dt:"2026-06-13",s:"Grupo C",t:"Brasil vs Marruecos",         h:"6:00 PM",tv:"Telemundo/Fox",v:"MetLife Stadium, New Jersey",score:null},
+  {dt:"2026-06-13",s:"Grupo C",t:"Haití vs Escocia",            h:"9:00 PM",tv:"Telemundo/Fox",v:"Gillette Stadium, Boston",score:null},
+  // ── DOMINGO 14 JUN ──
+  {dt:"2026-06-14",s:"Grupo E",t:"Alemania vs Curazao",         h:"1:00 PM",tv:"Fox/Telemundo",v:"NRG Stadium, Houston",score:null},
+  {dt:"2026-06-14",s:"Grupo F",t:"Holanda vs Japón",            h:"4:00 PM",tv:"Fox/Telemundo",v:"AT&T Stadium, Dallas",score:null},
+  {dt:"2026-06-14",s:"Grupo E",t:"Costa de Marfil vs Ecuador",  h:"7:00 PM",tv:"Telemundo/Fox",v:"Lincoln Financial, Philadelphia",score:null},
+  {dt:"2026-06-14",s:"Grupo F",t:"Suecia vs Túnez",             h:"10:00 PM",tv:"Fox/Telemundo",v:"Estadio BBVA, Monterrey",score:null},
+  // ── LUNES 15 JUN ──
+  {dt:"2026-06-15",s:"Grupo H",t:"España vs Cabo Verde",        h:"12:00 PM",tv:"Telemundo/Fox",v:"Mercedes-Benz Stadium, Atlanta",score:null},
+  {dt:"2026-06-15",s:"Grupo G",t:"Bélgica vs Egipto",           h:"3:00 PM",tv:"Fox/Telemundo",v:"Lumen Field, Seattle",score:null},
+  {dt:"2026-06-15",s:"Grupo H",t:"Arabia Saudita vs Uruguay",   h:"6:00 PM",tv:"Telemundo/Fox",v:"Hard Rock Stadium, Miami",score:null},
+  {dt:"2026-06-15",s:"Grupo G",t:"Irán vs Nueva Zelanda",       h:"9:00 PM",tv:"Fox/Telemundo",v:"SoFi Stadium, Los Ángeles",score:null},
+  // ── MARTES 16 JUN ──
+  {dt:"2026-06-16",s:"Grupo I",t:"Francia vs Senegal",          h:"3:00 PM",tv:"Telemundo/Fox",v:"MetLife Stadium, New Jersey",score:null},
+  {dt:"2026-06-16",s:"Grupo I",t:"Irak vs Noruega",             h:"6:00 PM",tv:"Telemundo/Fox",v:"Gillette Stadium, Boston",score:null},
+  {dt:"2026-06-16",s:"Grupo J",t:"Argentina vs Argelia",        h:"9:00 PM",tv:"Telemundo/Fox",v:"Arrowhead Stadium, Kansas City",score:null},
+  {dt:"2026-06-16",s:"Grupo J",t:"Austria vs Jordania",         h:"12:00 AM",tv:"Fox/Telemundo",v:"Levi's Stadium, Santa Clara",score:null},
+  // ── MIÉRCOLES 17 JUN ──
+  {dt:"2026-06-17",s:"Grupo K",t:"Portugal vs DR Congo",        h:"1:00 PM",tv:"Telemundo/Fox",v:"NRG Stadium, Houston",score:null},
+  {dt:"2026-06-17",s:"Grupo L",t:"Inglaterra vs Croacia",       h:"4:00 PM",tv:"Fox/Telemundo",v:"AT&T Stadium, Dallas",score:null},
+  {dt:"2026-06-17",s:"Grupo L",t:"Ghana vs Panamá",             h:"7:00 PM",tv:"Fox/Telemundo",v:"BMO Field, Toronto",score:null},
+  {dt:"2026-06-17",s:"Grupo K",t:"Uzbekistán vs Colombia",      h:"10:00 PM",tv:"Telemundo/Fox",v:"Estadio Azteca, México",score:null},
+  // ── JUEVES 18 JUN ──
+  {dt:"2026-06-18",s:"Grupo A",t:"Chequia vs Sudáfrica",        h:"12:00 PM",tv:"Fox/Telemundo",v:"Mercedes-Benz Stadium, Atlanta",score:null},
+  {dt:"2026-06-18",s:"Grupo B",t:"Suiza vs Bosnia-Herzegovina", h:"3:00 PM",tv:"Fox/Telemundo",v:"SoFi Stadium, Los Ángeles",score:null},
+  {dt:"2026-06-18",s:"Grupo B",t:"Canadá vs Qatar",             h:"6:00 PM",tv:"Fox/Telemundo",v:"BC Place, Vancouver",score:null},
+  {dt:"2026-06-18",s:"Grupo A",t:"México vs Corea del Sur",     h:"9:00 PM",tv:"Univision/Fox",v:"Estadio Akron, Zapopan",score:null},
+  // ── VIERNES 19 JUN ──
+  {dt:"2026-06-19",s:"Grupo D",t:"Turquía vs Paraguay",         h:"12:00 AM",tv:"Fox/Telemundo",v:"Levi's Stadium, Santa Clara",score:null},
+  {dt:"2026-06-19",s:"Grupo D",t:"USA vs Australia",            h:"3:00 PM",tv:"Fox/Telemundo",v:"Lumen Field, Seattle",score:null},
+  {dt:"2026-06-19",s:"Grupo C",t:"Escocia vs Marruecos",        h:"6:00 PM",tv:"Fox/Telemundo",v:"Gillette Stadium, Boston",score:null},
+  {dt:"2026-06-19",s:"Grupo C",t:"Brasil vs Haití",             h:"9:00 PM",tv:"Telemundo/Fox",v:"Lincoln Financial, Philadelphia",score:null},
+  // ── SÁBADO 20 JUN ──
+  {dt:"2026-06-20",s:"Grupo F",t:"Túnez vs Japón",              h:"12:00 AM",tv:"Fox/Telemundo",v:"Estadio BBVA, Monterrey",score:null},
+  {dt:"2026-06-20",s:"Grupo F",t:"Holanda vs Suecia",           h:"1:00 PM",tv:"Fox/Telemundo",v:"NRG Stadium, Houston",score:null},
+  {dt:"2026-06-20",s:"Grupo E",t:"Alemania vs Costa de Marfil", h:"4:00 PM",tv:"Fox/Telemundo",v:"BMO Field, Toronto",score:null},
+  {dt:"2026-06-20",s:"Grupo E",t:"Ecuador vs Curazao",          h:"8:00 PM",tv:"Telemundo/Fox",v:"Arrowhead Stadium, Kansas City",score:null},
+  // ── DOMINGO 21 JUN ──
+  {dt:"2026-06-21",s:"Grupo H",t:"España vs Arabia Saudita",    h:"12:00 PM",tv:"Telemundo/Fox",v:"Mercedes-Benz Stadium, Atlanta",score:null},
+  {dt:"2026-06-21",s:"Grupo G",t:"Bélgica vs Irán",             h:"3:00 PM",tv:"Fox/Telemundo",v:"SoFi Stadium, Los Ángeles",score:null},
+  {dt:"2026-06-21",s:"Grupo H",t:"Uruguay vs Cabo Verde",       h:"6:00 PM",tv:"Telemundo/Fox",v:"Hard Rock Stadium, Miami",score:null},
+  {dt:"2026-06-21",s:"Grupo G",t:"Nueva Zelanda vs Egipto",     h:"9:00 PM",tv:"Fox/Telemundo",v:"BC Place, Vancouver",score:null},
+  // ── LUNES 22 JUN ──
+  {dt:"2026-06-22",s:"Grupo J",t:"Argentina vs Austria",        h:"1:00 PM",tv:"Telemundo/Fox",v:"AT&T Stadium, Dallas",score:null},
+  {dt:"2026-06-22",s:"Grupo I",t:"Francia vs Irak",             h:"5:00 PM",tv:"Telemundo/Fox",v:"Lincoln Financial, Philadelphia",score:null},
+  {dt:"2026-06-22",s:"Grupo I",t:"Noruega vs Senegal",          h:"8:00 PM",tv:"Fox/Telemundo",v:"MetLife Stadium, New Jersey",score:null},
+  {dt:"2026-06-22",s:"Grupo J",t:"Jordania vs Argelia",         h:"11:00 PM",tv:"Fox/Telemundo",v:"Levi's Stadium, Santa Clara",score:null},
+  // ── MARTES 23 JUN ──
+  {dt:"2026-06-23",s:"Grupo K",t:"Portugal vs Uzbekistán",      h:"1:00 PM",tv:"Telemundo/Fox",v:"NRG Stadium, Houston",score:null},
+  {dt:"2026-06-23",s:"Grupo L",t:"Inglaterra vs Ghana",         h:"4:00 PM",tv:"Fox/Telemundo",v:"Gillette Stadium, Boston",score:null},
+  {dt:"2026-06-23",s:"Grupo L",t:"Panamá vs Croacia",           h:"7:00 PM",tv:"Fox/Telemundo",v:"BMO Field, Toronto",score:null},
+  {dt:"2026-06-23",s:"Grupo K",t:"Colombia vs DR Congo",        h:"10:00 PM",tv:"Telemundo/Fox",v:"Estadio Akron, México",score:null},
+  // ── MIÉRCOLES 24 JUN — Jornada final ──
+  {dt:"2026-06-24",s:"Grupo B",t:"Suiza vs Canadá",             h:"3:00 PM",tv:"Fox/Telemundo",v:"BC Place, Vancouver",score:null},
+  {dt:"2026-06-24",s:"Grupo B",t:"Bosnia-Herzegovina vs Qatar", h:"3:00 PM",tv:"Fox/Telemundo",v:"Lumen Field, Seattle",score:null},
+  {dt:"2026-06-24",s:"Grupo C",t:"Escocia vs Brasil",           h:"6:00 PM",tv:"Telemundo/Fox",v:"Hard Rock Stadium, Miami",score:null},
+  {dt:"2026-06-24",s:"Grupo C",t:"Marruecos vs Haití",          h:"6:00 PM",tv:"Fox/Telemundo",v:"Mercedes-Benz Stadium, Atlanta",score:null},
+  {dt:"2026-06-24",s:"Grupo A",t:"Chequia vs México",           h:"9:00 PM",tv:"Univision/Fox",v:"Estadio Azteca, México",score:null},
+  {dt:"2026-06-24",s:"Grupo A",t:"Sudáfrica vs Corea del Sur",  h:"9:00 PM",tv:"Fox/Telemundo",v:"Estadio BBVA, Monterrey",score:null},
+  // ── JUEVES 25 JUN — Jornada final ──
+  {dt:"2026-06-25",s:"Grupo E",t:"Curazao vs Costa de Marfil",  h:"4:00 PM",tv:"Fox/Telemundo",v:"Lincoln Financial, Philadelphia",score:null},
+  {dt:"2026-06-25",s:"Grupo E",t:"Ecuador vs Alemania",         h:"4:00 PM",tv:"Telemundo/Fox",v:"MetLife Stadium, New Jersey",score:null},
+  {dt:"2026-06-25",s:"Grupo F",t:"Japón vs Suecia",             h:"7:00 PM",tv:"Fox/Telemundo",v:"AT&T Stadium, Dallas",score:null},
+  {dt:"2026-06-25",s:"Grupo F",t:"Túnez vs Holanda",            h:"7:00 PM",tv:"Fox/Telemundo",v:"Arrowhead Stadium, Kansas City",score:null},
+  {dt:"2026-06-25",s:"Grupo D",t:"Turquía vs USA",              h:"10:00 PM",tv:"Fox/Telemundo",v:"SoFi Stadium, Los Ángeles",score:null},
+  {dt:"2026-06-25",s:"Grupo D",t:"Paraguay vs Australia",       h:"10:00 PM",tv:"Fox/Telemundo",v:"Levi's Stadium, Santa Clara",score:null},
+  // ── VIERNES 26 JUN — Jornada final ──
+  {dt:"2026-06-26",s:"Grupo I",t:"Noruega vs Francia",          h:"3:00 PM",tv:"Telemundo/Fox",v:"Gillette Stadium, Boston",score:null},
+  {dt:"2026-06-26",s:"Grupo I",t:"Senegal vs Irak",             h:"3:00 PM",tv:"Fox/Telemundo",v:"BMO Field, Toronto",score:null},
+  {dt:"2026-06-26",s:"Grupo H",t:"Cabo Verde vs Arabia Saudita",h:"8:00 PM",tv:"Fox/Telemundo",v:"NRG Stadium, Houston",score:null},
+  {dt:"2026-06-26",s:"Grupo H",t:"Uruguay vs España",           h:"8:00 PM",tv:"Telemundo/Fox",v:"Estadio Akron, México",score:null},
+  {dt:"2026-06-26",s:"Grupo G",t:"Egipto vs Irán",              h:"11:00 PM",tv:"Fox/Telemundo",v:"Lumen Field, Seattle",score:null},
+  {dt:"2026-06-26",s:"Grupo G",t:"Nueva Zelanda vs Bélgica",    h:"11:00 PM",tv:"Fox/Telemundo",v:"BC Place, Vancouver",score:null},
+  // ── SÁBADO 27 JUN — Jornada final ──
+  {dt:"2026-06-27",s:"Grupo L",t:"Panamá vs Inglaterra",        h:"5:00 PM",tv:"Fox/Telemundo",v:"MetLife Stadium, New Jersey",score:null},
+  {dt:"2026-06-27",s:"Grupo L",t:"Croacia vs Ghana",            h:"5:00 PM",tv:"Fox/Telemundo",v:"Lincoln Financial, Philadelphia",score:null},
+  {dt:"2026-06-27",s:"Grupo K",t:"Colombia vs Portugal",        h:"7:30 PM",tv:"Telemundo/Fox",v:"Hard Rock Stadium, Miami",score:null},
+  {dt:"2026-06-27",s:"Grupo K",t:"DR Congo vs Uzbekistán",      h:"7:30 PM",tv:"Fox/Telemundo",v:"Mercedes-Benz Stadium, Atlanta",score:null},
+  {dt:"2026-06-27",s:"Grupo J",t:"Argelia vs Austria",          h:"10:00 PM",tv:"Fox/Telemundo",v:"Arrowhead Stadium, Kansas City",score:null},
+  {dt:"2026-06-27",s:"Grupo J",t:"Jordania vs Argentina",       h:"10:00 PM",tv:"Telemundo/Fox",v:"AT&T Stadium, Dallas",score:null},
+  // ── RONDA DE 32 (Jun 28 – Jul 3) ──
+  {dt:"2026-06-28",s:"Ronda de 32 🏆",t:"2do-A vs 2do-B",       h:"3:00 PM",tv:"Fox/Telemundo",v:"SoFi Stadium, Los Ángeles",score:null},
+  {dt:"2026-06-29",s:"Ronda de 32 🏆",t:"1ro-C vs 2do-F",       h:"1:00 PM",tv:"Fox/Telemundo",v:"NRG Stadium, Houston",score:null},
+  {dt:"2026-06-29",s:"Ronda de 32 🏆",t:"1ro-E vs Mejor 3ro",   h:"4:30 PM",tv:"Fox/Telemundo",v:"Gillette Stadium, Boston",score:null},
+  {dt:"2026-06-29",s:"Ronda de 32 🏆",t:"1ro-F vs 2do-C",       h:"9:00 PM",tv:"Fox/Telemundo",v:"Estadio BBVA, Monterrey",score:null},
+  {dt:"2026-06-30",s:"Ronda de 32 🏆",t:"1ro-I vs Mejor 3ro",   h:"5:00 PM",tv:"Fox/Telemundo",v:"MetLife Stadium, New Jersey",score:null},
+  {dt:"2026-06-30",s:"Ronda de 32 🏆",t:"2do-E vs 2do-I",       h:"1:00 PM",tv:"Fox/Telemundo",v:"AT&T Stadium, Dallas",score:null},
+  {dt:"2026-06-30",s:"Ronda de 32 🏆",t:"1ro-A vs Mejor 3ro",   h:"9:00 PM",tv:"Fox/Telemundo",v:"Estadio Azteca, México",score:null},
+  {dt:"2026-07-01",s:"Ronda de 32 🏆",t:"1ro-L vs Mejor 3ro",   h:"12:00 PM",tv:"Fox/Telemundo",v:"Mercedes-Benz Stadium, Atlanta",score:null},
+  {dt:"2026-07-01",s:"Ronda de 32 🏆",t:"1ro-D vs Mejor 3ro",   h:"8:00 PM",tv:"Fox/Telemundo",v:"Levi's Stadium, Santa Clara",score:null},
+  {dt:"2026-07-01",s:"Ronda de 32 🏆",t:"1ro-G vs Mejor 3ro",   h:"4:00 PM",tv:"Fox/Telemundo",v:"Lumen Field, Seattle",score:null},
+  {dt:"2026-07-02",s:"Ronda de 32 🏆",t:"2do-K vs 2do-L",       h:"7:00 PM",tv:"Fox/Telemundo",v:"BMO Field, Toronto",score:null},
+  {dt:"2026-07-02",s:"Ronda de 32 🏆",t:"1ro-H vs 2do-J",       h:"3:00 PM",tv:"Fox/Telemundo",v:"SoFi Stadium, Los Ángeles",score:null},
+  {dt:"2026-07-02",s:"Ronda de 32 🏆",t:"1ro-B vs Mejor 3ro",   h:"11:00 PM",tv:"Fox/Telemundo",v:"BC Place, Vancouver",score:null},
+  {dt:"2026-07-03",s:"Ronda de 32 🏆",t:"1ro-J vs 2do-H",       h:"6:00 PM",tv:"Fox/Telemundo",v:"Hard Rock Stadium, Miami",score:null},
+  {dt:"2026-07-03",s:"Ronda de 32 🏆",t:"1ro-K vs Mejor 3ro",   h:"9:30 PM",tv:"Fox/Telemundo",v:"Arrowhead Stadium, Kansas City",score:null},
+  {dt:"2026-07-03",s:"Ronda de 32 🏆",t:"2do-D vs 2do-G",       h:"2:00 PM",tv:"Fox/Telemundo",v:"AT&T Stadium, Dallas",score:null},
+  // ── RONDA DE 16 (Jul 4–7) ──
+  {dt:"2026-07-04",s:"Ronda de 16 🏆🏆",t:"Por definir",         h:"5:00 PM",tv:"Fox",v:"Lincoln Financial, Philadelphia",score:null},
+  {dt:"2026-07-04",s:"Ronda de 16 🏆🏆",t:"Por definir",         h:"1:00 PM",tv:"Fox",v:"NRG Stadium, Houston",score:null},
+  {dt:"2026-07-05",s:"Ronda de 16 🏆🏆",t:"Por definir",         h:"4:00 PM",tv:"Fox",v:"MetLife Stadium, New Jersey",score:null},
+  {dt:"2026-07-05",s:"Ronda de 16 🏆🏆",t:"Por definir",         h:"8:00 PM",tv:"Fox",v:"Estadio Azteca, México",score:null},
+];
+
+/* ══ COSTOS DEFAULT ══ */
+const DEF_COSTS=[
+  {d:"12 Jun",tp:"vuelo",   desc:"Vuelos ida UIO→PTY→IAD (2 tramos x2 personas)",  pv:"Copa Airlines CM718/CM448",      $:3928.00,ok:true, n:"Res: AL30DA | Ticket: 2307352145363"},
+  {d:"13 Jun",tp:"hotel",   desc:"Hilton Dulles · 1 noche",                         pv:"Hilton Dulles",                  $:156.00, ok:false,n:"Res: 3379116049"},
+  {d:"13 Jun",tp:"auto",    desc:"Renta Dollar IAD→BWI · 6 días",                   pv:"Dollar/Rentcars",                $:435.99, ok:true, n:"Res: L4564596296"},
+  {d:"13 Jun",tp:"hotel",   desc:"Airbnb Philadelphia · 2 noches",                  pv:"Airbnb",                         $:436.00, ok:false,n:""},
+  {d:"14 Jun",tp:"actividad",desc:"Entrada FIFA · Partido Philadelphia",             pv:"FIFA",                           $:15600.00,ok:true,n:"Lincoln Financial Field"},
+  {d:"19 Jun",tp:"vuelo",   desc:"Vuelos BWI→MCI (x2 personas)",                   pv:"Southwest WN3038",               $:1051.92,ok:true, n:"Res: A4IFQF"},
+  {d:"19 Jun",tp:"auto",    desc:"Renta Hertz Kansas City · 3 días",                pv:"Hertz",                          $:292.04, ok:false,n:"Res: L45947347F3 Malibu"},
+  {d:"19 Jun",tp:"hotel",   desc:"Airbnb Kansas City · 2 noches",                  pv:"Airbnb",                         $:476.58, ok:false,n:""},
+  {d:"21 Jun",tp:"hotel",   desc:"Wyndham Garden KC Airport · 1 noche",             pv:"Wyndham",                        $:150.00, ok:false,n:"Res: 72070961395135"},
+  {d:"22 Jun",tp:"auto",    desc:"Renta Dollar BWI→DCA · 2 días",                  pv:"Dollar/Rentcars",                $:236.97, ok:true, n:"Res: L4563662182"},
+  {d:"24 Jun",tp:"vuelo",   desc:"Vuelo DCA→EWR",                                  pv:"United Airlines 4414",           $:379.52, ok:true, n:"Res: L73H7M"},
+  {d:"24 Jun",tp:"hotel",   desc:"Marriott Fairfield Inn NY · 3 noches",            pv:"Marriott Times Square South",    $:1712.00,ok:true, n:"Res: 94735700"},
+  {d:"27 Jun",tp:"vuelo",   desc:"Vuelo JFK→DCA",                                  pv:"Delta 5750",                     $:316.96, ok:true, n:"Res: JOINXC"},
+  {d:"27 Jun",tp:"auto",    desc:"Renta Dollar DCA→IAD · hasta 5 Jul",             pv:"Dollar",                         $:494.58, ok:true, n:"Res: L4600184542"},
+  {d:"20 Jun",tp:"actividad",desc:"Entrada FIFA · Partido Kansas City",             pv:"FIFA",                           $:60.00,  ok:false,n:""},
+  {d:"25 Jun",tp:"actividad",desc:"Entrada FIFA · Partido New York/Newark",         pv:"FIFA",                           $:0.00,   ok:false,n:"Por confirmar"},
+  {d:"Viaje", tp:"otro",    desc:"Alimentación y gastos varios (estimado)",         pv:"Varios",                         $:760.00, ok:false,n:"Presupuesto estimado"},
+];
+
+/* ══════════════ FIREBASE INIT ══════════════ */
+let fbOk=false;
+const ST={edits:{},favs:["Ecuador","Argentina","Brasil","México","Colombia","USA"],check:{},costs:null};
+// Pre-load from localStorage immediately so UI shows while Firebase loads
+(function(){
+  try{
+    var ls=localStorage.getItem('wc26');
+    if(ls){
+      var d=JSON.parse(ls);
+      if(d.favs&&d.favs.length)ST.favs=d.favs;
+      if(d.edits)ST.edits=d.edits;
+      if(d.check)ST.check=d.check;
+      if(d.costs)ST.costs=d.costs;
+    }
+  }catch(e){}
+})();
+
+function etToEc(h){
+  const [hr,mn]=h.replace(/ [AP]M/,'').split(':').map(Number);
+  const pm=h.includes('PM');
+  let hh=pm&&hr!==12?hr+12:hr;
+  if(!pm&&hr===12)hh=0;
+  let ec=hh-1; if(ec<0)ec+=24;
+  const p=ec>=12?'PM':'AM';
+  const dd=ec>12?ec-12:(ec===0?12:ec);
+  return `${dd}:${String(mn).padStart(2,'0')} ${p}`;
+}
+
+function isFav(teams){
+  const t=teams.toLowerCase();
+  return ST.favs.some(f=>t.includes(f.toLowerCase()));
+}
+
+function getFavsByDate(dt){
+  return MATCHES.filter(m=>m.dt===dt&&isFav(m.t));
+}
+
+// Map day index → date string
+function dayToDate(idx){
+  const mo={"Jun":"06","Jul":"07"};
+  const p=DAYS[idx].f.split(' ');
+  return `2026-${mo[p[1]]}-${p[0].padStart(2,'0')}`;
+}
+const D2DT=DAYS.map((_,i)=>dayToDate(i));
+
+// Firebase REST API — no SDK needed, works everywhere
+const FB_PROJECT = FIREBASE_CONFIG.projectId;
+const FB_API_KEY = FIREBASE_CONFIG.apiKey;
+const FB_BASE = 'https://firestore.googleapis.com/v1/projects/'+FB_PROJECT+'/databases/(default)/documents/viaje2026/data';
+const FB_URL = FB_BASE + '?key=' + FB_API_KEY;
+
+async function fbRead(){
+  try{
+    const r = await fetch(FB_BASE+'?key='+FB_API_KEY);
+    if(!r.ok) return null;
+    const d = await r.json();
+    return firestoreToObj(d.fields || {});
+  }catch(e){ return null; }
+}
+
+async function fbWrite(obj){
+  try{
+    const body = {fields: objToFirestore(obj)};
+    await fetch(FB_BASE+'?updateMask.fieldPaths=edits&updateMask.fieldPaths=favs&updateMask.fieldPaths=check&updateMask.fieldPaths=costs&key='+FB_API_KEY, {
+      method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+    });
+    return true;
+  }catch(e){ return false; }
+}
+
+// Convert plain JS object → Firestore REST format
+function objToFirestore(obj){
+  const fields = {};
+  for(const k in obj){
+    const v = obj[k];
+    if(v === null || v === undefined) fields[k] = {nullValue:null};
+    else if(typeof v === 'boolean') fields[k] = {booleanValue:v};
+    else if(typeof v === 'number') fields[k] = {doubleValue:v};
+    else if(typeof v === 'string') fields[k] = {stringValue:v};
+    else if(Array.isArray(v)) fields[k] = {arrayValue:{values:v.map(i=>typeof i==='string'?{stringValue:i}:{stringValue:String(i)})}};
+    else if(typeof v === 'object') fields[k] = {mapValue:{fields:objToFirestore(v)}};
+  }
+  return fields;
+}
+
+// Convert Firestore REST format → plain JS object
+function firestoreToObj(fields){
+  const obj = {};
+  for(const k in fields){
+    const f = fields[k];
+    if(f.stringValue !== undefined) obj[k] = f.stringValue;
+    else if(f.booleanValue !== undefined) obj[k] = f.booleanValue;
+    else if(f.doubleValue !== undefined) obj[k] = f.doubleValue;
+    else if(f.integerValue !== undefined) obj[k] = Number(f.integerValue);
+    else if(f.nullValue !== undefined) obj[k] = null;
+    else if(f.arrayValue) obj[k] = (f.arrayValue.values||[]).map(v=>v.stringValue||v.doubleValue||v.integerValue||'');
+    else if(f.mapValue) obj[k] = firestoreToObj(f.mapValue.fields||{});
+  }
+  return obj;
+}
+
+// Initial load from Firebase
+fbRead().then(data=>{
+  if(data){
+    if(data.edits) Object.assign(ST.edits, data.edits);
+    if(data.favs && data.favs.length) ST.favs = data.favs;
+    if(data.check) Object.assign(ST.check, data.check);
+    if(data.costs) ST.costs = data.costs;
+    renderAll();
+  }
+  document.getElementById('dbDot').classList.add('ok');
+  fbOk = true;
+}).catch(e=>{
+  console.warn('Firebase load error:', e.message);
+  document.getElementById('dbDot').classList.add('err');
+});
+if(!ST.costs)ST.costs=JSON.parse(JSON.stringify(DEF_COSTS));
+
+/* SAVE */
+let saveT=null;
+function sched(){clearTimeout(saveT);saveT=setTimeout(doSave,1100);}
+async function doSave(){
+  const pill=document.getElementById('pill');
+  pill.classList.add('show');
+  try{localStorage.setItem('wc26',JSON.stringify(ST));}catch(e){}
+  if(fbOk){ fbWrite(ST).catch(e=>console.warn('Save error:',e)); }
+  setTimeout(()=>pill.classList.remove('show'),2200);
+}
+
+/* ═══ RENDER FAVS ═══ */
+function renderFavs(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=ST.favs.map((f,i)=>
+    `<span class="ftag">${f}<span class="rm" onclick="rmFav(${i})">×</span></span>`
+  ).join('');
+}
+window.rmFav=function(i){ST.favs.splice(i,1);renderFavs('ft1');renderFavs('ft2');renderTable();renderTvPanel();sched();};
+window.addFav=function(inputId){
+  const inp=document.getElementById(inputId);
+  const v=inp.value.trim();
+  if(v&&!ST.favs.includes(v)){ST.favs.push(v);renderFavs('ft1');renderFavs('ft2');renderTable();renderTvPanel();sched();}
+  inp.value='';
+};
+
+/* ═══ CALENDAR TABLE ═══ */
+function renderTable(q='',filt='all'){
+  q=q.toLowerCase().trim();
+  const days=DAYS.map((d,i)=>({...d,_i:i,_dt:D2DT[i]}))
+    .filter(d=>!q||[d.f,d.d,d.c,...d.vuelos,...d.hospedajes,...d.rentas,...d.actividades,d.notas].join(' ').toLowerCase().includes(q));
+
+  const thead=document.getElementById('tHead');
+  const tbody=document.getElementById('tBody');
+
+  thead.innerHTML='<tr>'
+    +'<th class="rlc"><div class="rlc-in">Tipo / Actividad</div></th>'
+    +days.map(d=>{
+      const hasFav=getFavsByDate(d._dt).length>0;
+      const hasM=d.actividades.some(a=>a.includes('FIFA')||a.includes('PARTIDO'));
+      return`<th class="dth ${hasM?'match-col':''}">
+        <div class="dth-in">
+          <div class="d-date">${d.f} <span style="color:var(--muted);font-weight:500;font-size:.82rem">${d.d}</span></div>
+          <div class="d-city">${d.c}</div>
+          ${hasM?'<span class="bm bm-match">⚽ Partido en vivo</span>':''}
+          ${hasFav?'<br/><span class="bm bm-tv">📺 TV Favorito</span>':''}
+        </div>
+      </th>`;
+    }).join('')
+    +'</tr>';
+
+  const activeRows=ROWS.filter(r=>filt==='all'||r.k===filt||(filt==='tv'&&r.k==='tv'));
+  tbody.innerHTML=activeRows.map((row,ri)=>{
+    const isTv=row.k==='tv';
+    const isNw=row.k==='nueva';
+    const cells=days.map((d,ci)=>{
+      if(isTv){
+        const fm=getFavsByDate(d._dt);
+        if(!fm.length)return`<td class="tvc"><span class="tv-none">Sin favoritos hoy</span></td>`;
+        return`<td class="tvc hf">${fm.map(m=>`
+          <div class="tv-blk fv">
+            <div class="tv-teams fvt">⭐ ${m.t}</div>
+            ${m.score ? scoreDiv(m) : ''}
+            <div class="tv-meta">${m.s}<br/>${m.h} ET · ${etToEc(m.h)} EC<br/>📺 ${m.tv}<br/>📍 ${m.v}</div>
+          </div>`).join('')}</td>`;
+      }
+      const key=`${row.k}_${row.s}_${d._i}`;
+      let content='';
+      if(ST.edits[key]!==undefined)content=ST.edits[key];
+      else if(row.k==='notas')content=d.notas||'';
+      else if(row.k==='nueva')content='';
+      else content=(d[row.k]&&d[row.k][row.s])?d[row.k][row.s]:'';
+      const mt=!content;
+      const altCls=(ri%2===1)?'alt':'';
+      const nwCls=isNw?'nw':'';
+      return`<td class="dc ${altCls} ${nwCls}">
+        <div class="editable ${mt?'mt':''}" contenteditable="true"
+          data-key="${key}" onblur="onEd(this)">${content}</div>
+      </td>`;
+    }).join('');
+    const tvLbl=isTv?'tv-lbl':'';
+    return`<tr>
+      <td class="rlc ${tvLbl}"><div class="rlc-in">${row.l}</div></td>${cells}
+    </tr>`;
+  }).join('');
+}
+window.onEd=function(el){
+  const k=el.dataset.key;
+  const v=el.innerText.trim();
+  ST.edits[k]=v;
+  el.classList.toggle('mt',!v);
+  sched();
+};
+
+/* ═══ TV PANEL ═══ */
+function renderTvPanel(){
+  const c=document.getElementById('tvPanel');
+  if(!c)return;
+  if(!ST.favs.length){c.innerHTML='<p style="color:var(--muted);padding:20px 0">Agrega equipos favoritos arriba para ver sugerencias de partidos.</p>';return;}
+  const fm=MATCHES.filter(m=>isFav(m.t));
+  if(!fm.length){c.innerHTML='<p style="color:var(--muted);padding:20px 0">No hay partidos de tus equipos favoritos en el calendario. El sorteo oficial FIFA se publica en nov/dic 2025 — actualiza los equipos en el código cuando se publiquen los grupos.</p>';return;}
+  const byDt={};
+  fm.forEach(m=>{if(!byDt[m.dt])byDt[m.dt]=[];byDt[m.dt].push(m);});
+  const today=new Date().toISOString().slice(0,10);
+  let html='';
+  Object.keys(byDt).sort().forEach(dt=>{
+    const ms=byDt[dt];
+    const dd=new Date(dt+'T12:00:00');
+    const lbl=dd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const past=dt<today;
+    html+=`<div class="tv-day-block">
+      <div class="tv-day-lbl ${past?'past':''}">📅 ${lbl}${past?' · (ya pasó)':''}</div>
+      <div class="tv-cards">${ms.map(m=>`
+        <div class="tv-card">
+          <div class="tv-card-stage">⭐ ${m.s}</div>
+          <div class="tv-card-teams">${m.t}</div>
+          <div class="tv-card-info">
+            ${m.score ? scoreDivLg(m) : ''}
+            ⏰ <strong>${m.h} ET</strong> · ${etToEc(m.h)} Ecuador<br/>
+            📺 ${m.tv}<br/>
+            📍 ${m.v}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  c.innerHTML=html;
+}
+
+/* ═══ CHECKLIST ═══ */
+const CL_ITEMS=[
+  'Pasaporte vigente','Visa USA vigente','Boletos de avión (impreso/digital)',
+  'Confirmaciones hotel/Airbnb','Seguro de viaje internacional','Entradas FIFA a los partidos',
+  'Tarjetas de crédito/débito','Efectivo en USD','Ropa para verano USA',
+  'Cargadores y adaptadores','Medicamentos personales','Apps descargadas (Copa, Fox Sports, Telemundo)',
+  'Google Maps / Waze descargado','App Uber/Lyft instalada','Identificación adicional',
+  'Bolso de mano para partidos','Seguro médico internacional','Reservas guardadas en PDF',
+  'Contactos de emergencia anotados','Plan de datos internacional activado',
+];
+function renderCL(){
+  const g=document.getElementById('clGrid');
+  if(!g)return;
+  g.innerHTML=CL_ITEMS.map((item,i)=>{
+    const done=!!ST.check[i];
+    return`<div class="ci ${done?'done':''}" onclick="togCl(${i},this)">
+      <input type="checkbox" ${done?'checked':''} onclick="event.stopPropagation();togCl(${i},this.closest('.ci'))"/>
+      <label>${item}</label>
+    </div>`;
+  }).join('');
+}
+window.togCl=function(i,el){
+  ST.check[i]=!ST.check[i];
+  el.classList.toggle('done',!!ST.check[i]);
+  el.querySelector('input').checked=!!ST.check[i];
+  sched();
+};
+
+/* ═══ COSTS ═══ */
+let costsOk=false;
+window.openCosts=function(){
+  document.getElementById('costsOv').classList.add('open');
+  if(!costsOk){
+    document.getElementById('lkWrap').style.display='';
+    document.getElementById('cwWrap').style.display='none';
+    setTimeout(()=>document.getElementById('pinInp').focus(),80);
+  }else renderCosts();
+};
+window.closeCosts=function(){document.getElementById('costsOv').classList.remove('open');};
+window.chkPin=function(){
+  const v=document.getElementById('pinInp').value;
+  if(v===COSTS_PIN){
+    costsOk=true;
+    document.getElementById('lkWrap').style.display='none';
+    document.getElementById('cwWrap').style.display='';
+    renderCosts();
+  }else{
+    const inp=document.getElementById('pinInp');
+    inp.style.borderColor='var(--red)';inp.value='';
+    setTimeout(()=>inp.style.borderColor='',800);
+  }
+};
+function renderCosts(){
+  const C=ST.costs;
+  const total=C.reduce((s,r)=>s+r.$,0);
+  const paid=C.filter(r=>r.ok).reduce((s,r)=>s+r.$,0);
+  const pend=total-paid;
+  const pct=total>0?(paid/total*100):0;
+  document.getElementById('pFill').style.width=pct+'%';
+  document.getElementById('gTotal').textContent='$'+fmt(total);
+  const tLbl={vuelo:'Vuelo',hotel:'Hotel',auto:'Auto',actividad:'Actividad',otro:'Otro'};
+  const tCls={vuelo:'tbu',hotel:'tbh',auto:'tba',actividad:'tbac',otro:'tbo'};
+  document.getElementById('sumGrid').innerHTML=[
+    {l:'Total',v:'$'+fmt(total),c:'var(--text)'},
+    {l:'Pagado',v:'$'+fmt(paid),c:'var(--green)'},
+    {l:'Pendiente',v:'$'+fmt(pend),c:'var(--red)'},
+    {l:'% Pagado',v:pct.toFixed(1)+'%',c:'var(--gold)'},
+  ].map(b=>`<div class="sb"><div class="am" style="color:${b.c}">${b.v}</div><div class="lb">${b.l}</div></div>`).join('');
+  document.getElementById('ctBody').innerHTML=C.map((r,i)=>`
+    <tr>
+      <td style="white-space:nowrap;font-size:.83rem">${r.d}</td>
+      <td><span class="tb ${tCls[r.tp]||'tbo'}">${tLbl[r.tp]||r.tp}</span></td>
+      <td style="font-size:.86rem">${r.desc}</td>
+      <td style="color:var(--muted);font-size:.8rem;white-space:nowrap">${r.pv}</td>
+      <td style="text-align:right">$<input class="cn" type="number" value="${r.$.toFixed(2)}"
+        onchange="updC(${i},'$',this.value)" onblur="saveCosts()"/></td>
+      <td>
+        <select class="ss" onchange="updC(${i},'ok',this.value==='true');saveCosts()">
+          <option value="true"  ${r.ok?'selected':''}>✅ Pagado</option>
+          <option value="false" ${!r.ok?'selected':''}>⏳ Pendiente</option>
+        </select>
+      </td>
+      <td><input class="ni" value="${r.n||''}" onblur="updC(${i},'n',this.value);saveCosts()"/></td>
+    </tr>`).join('');
+}
+window.updC=function(i,k,v){
+  if(k==='$')ST.costs[i].$=parseFloat(v)||0;
+  else ST.costs[i][k]=v;
+  // refresh totals inline
+  const C=ST.costs;
+  const total=C.reduce((s,r)=>s+r.$,0);
+  const paid=C.filter(r=>r.ok).reduce((s,r)=>s+r.$,0);
+  const pct=total>0?(paid/total*100):0;
+  document.getElementById('pFill').style.width=pct+'%';
+  document.getElementById('gTotal').textContent='$'+fmt(total);
+};
+window.saveCosts=function(){doSave();};
+window.expCosts=function(){
+  const C=ST.costs;
+  const total=C.reduce((s,r)=>s+r.$,0);
+  const paid=C.filter(r=>r.ok).reduce((s,r)=>s+r.$,0);
+  const rows=C.map(r=>`${r.d}\t${r.tp}\t${r.desc}\t${r.pv}\t$${r.$.toFixed(2)}\t${r.ok?'Pagado':'Pendiente'}\t${r.n||''}`).join('\n');
+  const txt=`VIAJE MUNDIALISTA 2026 — Presupuesto\n${'─'.repeat(60)}\nFecha\tTipo\tDescripción\tProveedor\tCosto\tEstado\tNotas\n${rows}\n${'─'.repeat(60)}\nTOTAL: $${fmt(total)}\nPAGADO: $${fmt(paid)}\nPENDIENTE: $${fmt(total-paid)}`;
+  const a=document.createElement('a');
+  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);
+  a.download='presupuesto-viaje-mundial-2026.txt';
+  a.click();
+};
+function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2});}
+
+/* ═══ NAV ═══ */
+window.showSec=function(id,btn){
+  ['calendario','partidos','checklist'].forEach(s=>{
+    document.getElementById('sec-'+s).style.display=s===id?'':'none';
+  });
+  document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  if(id==='partidos')renderTvPanel();
+};
+window.expandAll=function(){document.querySelectorAll('.editable').forEach(el=>el.style.minHeight='88px');};
+
+/* ═══ TOOLBAR EVENTS ═══ */
+document.getElementById('srch').addEventListener('input',e=>renderTable(e.target.value,document.getElementById('filt').value));
+document.getElementById('filt').addEventListener('change',e=>renderTable(document.getElementById('srch').value,e.target.value));
+
+/* ═══ INIT ═══ */
+
+/* ══════════════════════════════════════════════════════
+   RESULTADOS EN VIVO — Auto-actualización cada 5 minutos
+   Fuente: api.football-data.org (gratuita, competición WC 2026)
+   Fuente backup: allsportsapi.com
+   CORS proxy: api.allorigins.win (evita bloqueo desde HTML)
+   Los resultados actualizan la columna 📺 del calendario automáticamente.
+══════════════════════════════════════════════════════ */
+
+// Mapeo de nombres de equipos de la API → nuestros nombres en español
+const TEAM_MAP = {
+  // Inglés → Español
+  "Ecuador":"Ecuador","Argentina":"Argentina","Brazil":"Brasil","Brasil":"Brasil",
+  "Mexico":"México","México":"México","Colombia":"Colombia","USA":"USA",
+  "United States":"USA","France":"Francia","Germany":"Alemania","Spain":"España",
+  "England":"Inglaterra","Portugal":"Portugal","Netherlands":"Holanda","Uruguay":"Uruguay",
+  "Belgium":"Bélgica","Croatia":"Croacia","Morocco":"Marruecos","Senegal":"Senegal",
+  "Japan":"Japón","South Korea":"Corea del Sur","Australia":"Australia",
+  "Saudi Arabia":"Arabia Saudita","Canada":"Canadá","Switzerland":"Suiza",
+  "Costa Rica":"Costa Rica","Ghana":"Ghana","Cameroon":"Camerún","Tunisia":"Túnez",
+  "Norway":"Noruega","Sweden":"Suecia","Scotland":"Escocia","Haiti":"Haití",
+  "Iraq":"Irak","Algeria":"Argelia","Austria":"Austria","Jordan":"Jordania",
+  "DR Congo":"DR Congo","Uzbekistan":"Uzbekistán","Czechia":"Chequia",
+  "South Africa":"Sudáfrica","Cape Verde":"Cabo Verde","Curaçao":"Curazao",
+  "Bosnia and Herzegovina":"Bosnia-Herzegovina","Qatar":"Qatar","Turkey":"Turquía",
+  "Türkiye":"Turquía","Paraguay":"Paraguay","Panama":"Panamá","Iran":"Irán",
+  "New Zealand":"Nueva Zelanda","Egypt":"Egipto","Ivory Coast":"Costa de Marfil",
+  "Côte d'Ivoire":"Costa de Marfil","Ghana":"Ghana","England":"Inglaterra",
+  "Croatia":"Croacia","Panama":"Panamá"
+};
+
+function normTeam(name) {
+  return TEAM_MAP[name] || name;
+}
+
+// Busca si un partido de la API coincide con uno de nuestro array
+function matchApiToLocal(apiHome, apiAway) {
+  const h = normTeam(apiHome).toLowerCase();
+  const a = normTeam(apiAway).toLowerCase();
+  return MATCHES.find(m => {
+    const tl = m.t.toLowerCase();
+    return (tl.includes(h) && tl.includes(a)) || (tl.includes(a) && tl.includes(h));
+  });
+}
+
+async function fetchLiveScores() {
+  // Usamos api.football-data.org — gratis, 10 req/min
+  // Competition ID 2000 = FIFA World Cup
+  // CORS proxy necesario para abrir desde HTML local/Drive
+  // Try multiple CORS proxies for iOS compatibility
+  const API_URL = "https://api.football-data.org/v4/competitions/2000/matches?season=2026";
+  const PROXIES = [
+    "https://corsproxy.io/?",
+    "https://api.allorigins.win/raw?url=",
+    "https://proxy.cors.sh/"
+  ];
+  
+  let data = null;
+  for(const proxy of PROXIES){
+    try{
+      const res = await fetch(proxy + encodeURIComponent(API_URL), {signal: AbortSignal.timeout(8000)});
+      if(res.ok){ data = await res.json(); break; }
+    }catch(e){ continue; }
+  }
+  
+  try {
+    if(!data) throw new Error("All proxies failed");
+    
+    let updated = 0;
+    if (data.matches && Array.isArray(data.matches)) {
+      data.matches.forEach(apiMatch => {
+        const home = apiMatch.homeTeam?.name || "";
+        const away = apiMatch.awayTeam?.name || "";
+        const status = apiMatch.status; // SCHEDULED, LIVE, IN_PLAY, PAUSED, FINISHED, POSTPONED
+        const scoreHome = apiMatch.score?.fullTime?.home;
+        const scoreAway = apiMatch.score?.fullTime?.away;
+        const scoreHTHome = apiMatch.score?.halfTime?.home;
+        const scoreHTAway = apiMatch.score?.halfTime?.away;
+        const minute = apiMatch.minute;
+
+        const local = matchApiToLocal(home, away);
+        if (local) {
+          if (status === "FINISHED" && scoreHome !== null && scoreAway !== null) {
+            local.score = `${scoreHome}–${scoreAway} ✓`;
+            local.status = "FINISHED";
+          } else if ((status === "IN_PLAY" || status === "PAUSED") && scoreHome !== null) {
+            local.score = `🔴 ${scoreHome}–${scoreAway}${minute ? " ("+minute+"')" : ""}`;
+            local.status = "LIVE";
+          } else if (status === "SCHEDULED" || !status) {
+            local.score = null;
+            local.status = "SCHEDULED";
+          }
+          updated++;
+        }
+      });
+    }
+    
+    if (updated > 0) {
+      renderTable(
+        document.getElementById('srch')?.value || '',
+        document.getElementById('filt')?.value || 'all'
+      );
+      renderTvPanel();
+      updateLiveIndicator(true);
+    }
+  } catch(e) {
+    // Silently fail on iOS — live scores are a bonus feature
+    if(e.message && !e.message.includes('All proxies')) console.warn("Live scores:", e.message);
+    updateLiveIndicator(false);
+  }
+}
+
+function updateLiveIndicator(ok) {
+  const dot = document.getElementById('dbDot');
+  if (dot) {
+    dot.title = ok
+      ? "Firebase ✓ · Resultados actualizados " + new Date().toLocaleTimeString('es-EC')
+      : "Firebase ✓ · Error al cargar resultados (reintentando…)";
+  }
+}
+
+// Start auto-refresh: fetch now, then every 5 minutes
+fetchLiveScores();
+setInterval(fetchLiveScores, 5 * 60 * 1000);
+
+/* También mostrar marcador en la fila TV */
+// Patch getFavsByDate to include score in display (already in MATCHES[].score)
+
+
+
+/* ══ MOBILE CARDS RENDER ══ */
+function renderMobileCards() {
+  const container = document.getElementById('mCards');
+  if (!container) return;
+
+  const ICONS = {vuelos:'✈️', hospedajes:'🏨', rentas:'🚗', actividades:'🎯', notas:'💬', nueva:'📝'};
+  const ROW_LABELS = {
+    vuelos:['Vuelo 1','Vuelo 2'],
+    hospedajes:['Hospedaje 1','Hospedaje 2'],
+    rentas:['Renta Auto 1','Renta Auto 2'],
+    actividades:['Actividad 1','Actividad 2','Actividad 3'],
+    nueva:['Nota libre'],
+    notas:['Notas del día'],
+  };
+
+  container.innerHTML = DAYS.map((day, idx) => {
+    const dt = D2DT[idx];
+    const hasMatch = day.actividades.some(a => a.includes('FIFA') || a.includes('PARTIDO'));
+    const hasFly = day.vuelos.length > 0;
+    const favMs = getFavsByDate(dt);
+
+    // Collect rows with content
+    const rowTypes = ['vuelos','hospedajes','rentas','actividades','nueva','notas'];
+    let rowsHTML = '';
+
+    rowTypes.forEach(rk => {
+      const items = rk === 'nueva' ? [] : rk === 'notas' ? [day.notas] : day[rk] || [];
+      const slots = rk === 'nueva' ? 1 : items.length;
+      const maxSlots = rk === 'actividades' ? 3 : 2;
+
+      for (let s = 0; s < (rk === 'nueva' ? 1 : Math.max(slots, 0) || 0); s++) {
+        const key = `${rk}_${s}_${idx}`;
+        let content = ST.edits[key] !== undefined ? ST.edits[key] : (items[s] || '');
+        if (!content && rk !== 'nueva') continue; // skip empty rows on mobile (unless editable note)
+        if (!content && rk === 'notas') continue;
+
+        const icon = ICONS[rk] || '📌';
+        const labelArr = ROW_LABELS[rk] || [rk];
+        const label = labelArr[s] || labelArr[0];
+        const empty = !content;
+
+        rowsHTML += `<div class="m-row">
+          <span class="m-row-ico">${icon}</span>
+          <div class="m-row-content">
+            <div class="m-row-lbl">${label}</div>
+            <div class="editable ${empty?'mt':''}" contenteditable="true"
+              data-key="${key}" onblur="onEd(this)">${content}</div>
+          </div>
+        </div>`;
+      }
+
+      // Always show empty editable for nueva and notas
+      if ((rk === 'nueva' || rk === 'notas') && !rowsHTML.includes('data-key="'+rk+'_0_'+idx+'"')) {
+        const key = `${rk}_0_${idx}`;
+        const content = ST.edits[key] !== undefined ? ST.edits[key] : (day.notas || '');
+        const empty = !content;
+        rowsHTML += `<div class="m-row">
+          <span class="m-row-ico">${ICONS[rk]}</span>
+          <div class="m-row-content">
+            <div class="m-row-lbl">${ROW_LABELS[rk][0]}</div>
+            <div class="editable ${empty?'mt':''}" contenteditable="true"
+              data-key="${key}" onblur="onEd(this)">${content}</div>
+          </div>
+        </div>`;
+      }
+    });
+
+    // TV row
+    let tvHTML = '';
+    if (favMs.length) {
+      tvHTML = favMs.map(m => `
+        <div class="m-tv-block">
+          ${m.score ? scoreDivMob(m) : ''}
+          <div class="m-tv-teams">⭐ ${m.t}</div>
+          <div class="m-tv-meta">
+            ${m.s}<br/>
+            ⏰ ${m.h} ET · ${etToEc(m.h)} EC<br/>
+            📺 ${m.tv}<br/>
+            📍 ${m.v}
+          </div>
+        </div>`).join('');
+    } else {
+      tvHTML = `<span class="m-no-tv">Sin partidos favoritos hoy</span>`;
+    }
+
+    const cardCls = hasMatch ? 'm-match' : hasFly ? 'm-travel' : '';
+    const d = new Date(dt + 'T12:00:00');
+    const dayNum = d.getDate();
+    const monthName = d.toLocaleDateString('es-ES',{month:'short'}).toUpperCase();
+    const weekday = day.d;
+
+    return `<div class="m-card ${cardCls}">
+      <div class="m-card-head">
+        <div>
+          <div class="m-date-num">${dayNum} <span style="font-size:1.1rem">${monthName}</span></div>
+          <div class="m-date-label">${weekday} · 2026</div>
+          <div class="m-city">${day.c}</div>
+        </div>
+        <div class="m-badges">
+          ${hasMatch ? '<span class="bm bm-match">⚽ Partido</span>' : ''}
+          ${hasFly ? '<span class="bm bm-tv" style="background:var(--blue-bg);color:var(--blue);border-color:rgba(0,48,135,.2)">✈️ Vuelo</span>' : ''}
+          ${favMs.length ? '<span class="bm bm-tv">📺 TV</span>' : ''}
+        </div>
+      </div>
+      <div class="m-body">
+        ${rowsHTML}
+        <div class="m-row">
+          <span class="m-row-ico">📺</span>
+          <div class="m-row-content">
+            <div class="m-row-lbl">Ver por TV</div>
+            ${tvHTML}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+
+function scoreDiv(m){
+  var c = m.status==='LIVE' ? 'var(--red)' : 'var(--green)';
+  return '<div style="font-size:.85rem;font-weight:700;color:'+c+'">Marcador: '+m.score+'</div>';
+}
+function scoreDivLg(m){
+  var c = m.status==='LIVE' ? 'var(--red)' : 'var(--green)';
+  return '<div style="font-size:1rem;font-weight:700;color:'+c+';margin-bottom:4px">⚽ '+m.score+'</div>';
+}
+function scoreDivMob(m){
+  var c = m.status==='LIVE' ? 'live' : 'done';
+  return '<div class="m-score '+c+'">⚽ '+m.score+'</div>';
+}
+
+function renderAll(){renderFavs('ft1');renderFavs('ft2');renderTable();renderMobileCards();renderCL();}
+renderAll();
+</script>
+</body>
+</html>
